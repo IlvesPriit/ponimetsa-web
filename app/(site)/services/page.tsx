@@ -129,7 +129,7 @@ const sections: PriceSection[] = [
         price: "300€",
         unit: "/kuu",
         note:
-          "Hobusel on kindel boksikoht. Hobune veedab päeva vastavalt ilmale koplis ning öösel 4 × 3 m boksis. Hind sisaldab hein/silo, vett, soola, 1× päevas jõusööda andmist (sööt omaniku poolt), talvel vajadusel tekitamist ning platsi kasutust grupitreeningute- ja muude broneeritud treeningute välisel ajal.",
+          "Hobusel on kindel boksikoht. Hobune veedab päeva vastavalt ilmale koplis ning öösel 4 × 3 m boksis. Hind sisaldab hein/silo, vett, soola, 1× päevas jõusööda andmist (sööt omaniku poolt), talvel vajadusel tekitamist ning platsi ja maneeži kasutust grupitreeningute- ja muude broneeritud treeningute välisel ajal.",
       },
       { label: "Hobuse majutus 24 h", price: "25€" },
       { label: "Hobuse esitlemine sepale, vetile vms tallipidaja poolt", price: "5€", unit: "/kord" },
