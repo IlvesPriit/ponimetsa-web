@@ -10,6 +10,12 @@ import type {
 } from "@/types/stable-map";
 import styles from "./StableMap.module.css";
 
+// Seasonal artwork is display-only, independent of saved map documents.
+const christmasBackground = {
+  url: "/images/stable-map-christmas.jpg",
+  alt: "Ponimetsa talli ja koplite lumine jõulukaart",
+};
+
 type Props = {
   map: StableMapDocument;
   className?: string;
@@ -42,23 +48,23 @@ function Fence({ object }: { object: FenceObject }) {
   if (object.style === "temporary") {
     return (
       <>
-        <path d={path} fill="none" stroke="rgba(21,31,23,.65)" strokeWidth={width + 3} strokeDasharray="14 12" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={path} fill="none" stroke="#ffffff" strokeWidth={width} strokeDasharray="14 12" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={path} fill="none" stroke="#461621" strokeWidth={width + 4} strokeDasharray="14 12" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={path} fill="none" stroke="#e66070" strokeWidth={width} strokeDasharray="14 12" strokeLinecap="round" strokeLinejoin="round" />
       </>
     );
   }
   if (object.style === "tape") {
     return (
       <>
-        <path d={path} fill="none" stroke="rgba(21,31,23,.6)" strokeWidth={width + 4} strokeLinecap="round" strokeLinejoin="round" />
-        <path d={path} fill="none" stroke="#f8faf5" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={path} fill="none" stroke="#123626" strokeWidth={width + 4} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={path} fill="none" stroke="#fffbed" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
       </>
     );
   }
   return (
     <>
-      <path d={path} fill="none" stroke="#3b2817" strokeWidth={width + 4} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={path} fill="none" stroke="#a86f35" strokeWidth={width} strokeDasharray="18 5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={path} fill="none" stroke="#123626" strokeWidth={width + 4} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={path} fill="none" stroke="#eec77e" strokeWidth={width} strokeDasharray="18 5" strokeLinecap="round" strokeLinejoin="round" />
     </>
   );
 }
@@ -80,8 +86,8 @@ function HorseLabel({ object }: { object: HorseObject }) {
   return (
     <g transform={`translate(${object.x} ${object.y})`}>
       <rect x={-size.width / 2 + 3} y={-size.height / 2 + 4} width={size.width} height={size.height} rx={size.height / 2} fill="rgba(20,28,21,.3)" />
-      <rect x={-size.width / 2} y={-size.height / 2} width={size.width} height={size.height} rx={size.height / 2} fill="#fffdf7" stroke="#2f6f45" strokeWidth={3} />
-      <circle cx={-size.width / 2 + 18} cy={0} r={5} fill="#2f6f45" />
+      <rect x={-size.width / 2} y={-size.height / 2} width={size.width} height={size.height} rx={size.height / 2} fill="#173b2c" stroke="#eec77e" strokeWidth={3} />
+      <circle cx={-size.width / 2 + 18} cy={0} r={5} fill="#eec77e" />
       <text x={7} y={1} textAnchor="middle" dominantBaseline="middle" className={styles.horseText}>{object.name}</text>
     </g>
   );
@@ -128,10 +134,10 @@ export default function StableMap({
       viewBox={`0 0 ${map.canvas.width} ${map.canvas.height}`}
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label={map.background.alt}
+      aria-label={christmasBackground.alt}
       className={`${styles.map} ${className ?? ""}`}
     >
-      <image href={map.background.url} x={0} y={0} width={map.canvas.width} height={map.canvas.height} preserveAspectRatio="none" />
+      <image href={christmasBackground.url} x={0} y={0} width={map.canvas.width} height={map.canvas.height} preserveAspectRatio="none" />
       {map.objects.map((object) => (
         <g
           key={object.id}
